@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@layer components {
+  .page {
+    @apply mx-auto max-w-xl space-y-3 p-6 text-slate-800;
+  }
+  .page h1 {
+    @apply text-2xl font-bold;
+  }
+  .page h2 {
+    @apply pt-4 text-lg font-semibold;
+  }
+  .page input {
+    @apply rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm;
+  }
+  .page button {
+    @apply cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-sm text-white hover:bg-blue-700 disabled:opacity-50;
+  }
+  .page p button {
+    @apply ml-2 px-3 py-1;
+  }
+  form.page,
+  .page form {
+    @apply flex flex-wrap gap-2;
+  }
+  .page form h1,
+  .page form p {
+    @apply w-full;
+  }
+  .page pre {
+    @apply rounded-lg bg-slate-100 p-3 text-xs;
+  }
+}
