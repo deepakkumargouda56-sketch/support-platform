@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-const API = "http://localhost:8000";
+const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 function AgentChat({ token, conversationId }) {
   const [messages, setMessages] = useState([]);
@@ -9,7 +9,7 @@ function AgentChat({ token, conversationId }) {
   const socket = useRef(null);
 
   useEffect(() => {
-    const ws = new WebSocket(`ws://localhost:8000/ws/agent/${conversationId}`);
+    const ws = new WebSocket(`${(import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/^http/, "ws")}/ws/agent/${conversationId}`);
     ws.onopen = () => ws.send(JSON.stringify({ token }));
     ws.onmessage = (event) => {
       const data = JSON.parse(event.data);

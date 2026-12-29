@@ -20,7 +20,7 @@ export default function App() {
 
   useEffect(() => {
     if (!widgetKey) return;
-    const ws = new WebSocket(`ws://localhost:8000/ws/visitor/${widgetKey}`);
+    const ws = new WebSocket(`${(import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/^http/, "ws")}/ws/visitor/${widgetKey}`);
     ws.onopen = () => ws.send(JSON.stringify({ visitor_id: getVisitorId() }));
     ws.onmessage = (event) => {
       const data = JSON.parse(event.data);
